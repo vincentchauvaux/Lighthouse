@@ -49,7 +49,13 @@ export interface LighthouseResult {
   error?: string;
 }
 
-export type SortMode = "score-desc" | "score-asc" | "alpha";
+export type SortField = "score" | "alpha";
+export type SortDirection = "asc" | "desc";
+
+export interface SortState {
+  field: SortField;
+  direction: SortDirection;
+}
 
 export interface RowState {
   siteId: string;

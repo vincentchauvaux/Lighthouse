@@ -3,13 +3,13 @@
 import { useMemo } from "react";
 import { sortSites } from "@/lib/sort-sites";
 import { SiteRow } from "@/components/SiteRow";
-import type { RowState, SiteEntry, SortMode } from "@/types/site";
+import type { RowState, SiteEntry, SortState } from "@/types/site";
 import { rowKey } from "@/types/site";
 
 interface SiteListProps {
   sites: SiteEntry[];
   rows: Map<string, RowState>;
-  sortMode: SortMode;
+  sort: SortState;
   selectionMode: boolean;
   selectedIds: Set<string>;
   onSelectChange: (siteId: string, selected: boolean) => void;
@@ -35,7 +35,7 @@ function getRowOrLoading(
 export function SiteList({
   sites,
   rows,
-  sortMode,
+  sort,
   selectionMode,
   selectedIds,
   onSelectChange,
@@ -43,8 +43,8 @@ export function SiteList({
   onAudit,
 }: SiteListProps) {
   const sortedSites = useMemo(
-    () => sortSites(sites, rows, sortMode),
-    [sites, rows, sortMode],
+    () => sortSites(sites, rows, sort),
+    [sites, rows, sort],
   );
 
   if (sites.length === 0) {

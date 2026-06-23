@@ -9,13 +9,16 @@ import { SortControls } from "@/components/SortControls";
 import { useLighthouseResults } from "@/hooks/useLighthouseResults";
 import { useSites } from "@/hooks/useSites";
 import { MAX_SITES } from "@/lib/pagespeed";
-import type { SortMode } from "@/types/site";
+import type { SortState } from "@/types/site";
 
 export function Dashboard() {
   const { sites, hydrated, addSite, removeSite } = useSites();
   const { rows, pendingCount, totalAudits, auditSite, auditSites, auditAll } =
     useLighthouseResults(sites, hydrated);
-  const [sortMode, setSortMode] = useState<SortMode>("score-desc");
+  const [sort, setSort] = useState<SortState>({
+    field: "score",
+    direction: "desc",
+  });
   const [selectionMode, setSelectionMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
@@ -67,8 +70,7 @@ export function Dashboard() {
         <AddUrlForm onAdd={addSite} siteCount={sites.length} />
         {sites.length >= MAX_SITES && (
           <p className="text-sm text-amber-600">
-            Limite de {MAX_SITES} URLs atteinte pour préserver le quota API
-            PageSpeed.
+            Limite de {MAX_SITES} URLs (quota API : ~25 000 appels/jour chez Google).
           </p>
         )}
       </header>
@@ -86,10 +88,11 @@ export function Dashboard() {
               onAuditSelected={handleAuditSelected}
             />
             <SortControls
-              sortMode={sortMode}
-              onSortChange={setSortMode}
+              sort={sort}
+              onSortChange={setSort}
               pendingCount={pendingCount}
               totalAudits={totalAudits}
+              siteCount={sites.length}
             />
           </div>
         </div>
@@ -98,7 +101,7 @@ export function Dashboard() {
       <SiteList
         sites={sites}
         rows={rows}
-        sortMode={sortMode}
+        sort={sort}
         selectionMode={selectionMode}
         selectedIds={selectedIds}
         onSelectChange={handleSelectChange}

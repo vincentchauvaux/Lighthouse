@@ -147,4 +147,9 @@ export function buildPsiUrl(
   return `https://pagespeedonline.googleapis.com/pagespeedonline/v5/runPagespeed?${params.toString()}`;
 }
 
-export const MAX_SITES = 15;
+/**
+ * Limite côté app (pas une limite Google).
+ * Quota PageSpeed : ~25 000 appels/jour → 2 appels/URL/audit (mobile+desktop).
+ * Ex. 100 URLs × 2 = 200 appels pour « Tout auditer ».
+ */
+export const MAX_SITES = 100;

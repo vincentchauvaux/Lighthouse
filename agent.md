@@ -11,7 +11,7 @@ Web app de suivi des scores Lighthouse (PageSpeed Insights) pour une liste d'URL
 
 ## Fonctionnalités
 
-- Ajout/suppression d'URLs (max 15)
+- Ajout/suppression d'URLs (max 100 — limite app, voir quota ci-dessous)
 - Audits manuels : tout auditer, sélection, ou par site
 - Résultats sauvegardés en localStorage avec date du dernier audit
 - Switch mobile/desktop par ligne
@@ -74,3 +74,15 @@ src/
 | Variable | Description |
 |---|---|
 | `PAGESPEED_API_KEY` | Clé API Google PageSpeed Insights |
+
+## Quota API
+
+Google autorise environ **25 000 appels/jour** par projet. Chaque audit consomme **2 appels** (mobile + desktop).
+
+| URLs | Coût « Tout auditer » |
+|---|---|
+| 15 | 30 appels |
+| 100 | 200 appels |
+| 500 | 1 000 appels |
+
+La limite de 100 URLs dans l'app est une précaution pour éviter les abus accidentels, pas une restriction Google. Modifiable dans `src/lib/pagespeed.ts` (`MAX_SITES`).
